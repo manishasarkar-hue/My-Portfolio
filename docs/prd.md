@@ -6,7 +6,7 @@
 Manisha Sarkar - Portfolio
 
 ### 1.2 Application Description
-A next-generation, ultra-modern 3D animated personal portfolio website showcasing the work and skills of Manisha Sarkar, a Full-Stack Developer, UI/UX Designer, and Android App Developer. The website features futuristic design, smooth 3D animations, and interactive elements to create a premium, Silicon Valley-level professional presence.
+A next-generation, ultra-modern 3D animated personal portfolio website showcasing the work and skills of Manisha Sarkar, a Full-Stack Developer, UI/UX Designer, and Android App Developer. The website features futuristic design, smooth 3D animations, and interactive elements to create a premium, Silicon Valley-level professional presence with a confident, technical, and recruiter-ready approach.
 
 ### 1.3 Target Language
 English
@@ -28,6 +28,8 @@ English
 - Glassmorphism + subtle gradients
 - Clean typography (Inter / Poppins / SF Pro style)
 - Professional but creative developer vibe
+- Subtle background noise/grain
+- Enterprise-level & recruiter-ready appearance
 
 ### 3.2 3D & Animation Effects
 - Smooth 3D hero section
@@ -37,6 +39,8 @@ English
 - Ultra-smooth page transitions
 - Cursor interaction effects
 - Smooth scroll with inertia
+- Scroll-triggered animations only (no overload)
+- Smooth section-to-section transitions
 
 ## 4. Website Structure & Sections
 
@@ -51,32 +55,87 @@ English
   - View My Work
   - Contact Me
 
-### 4.2 About Me Section
-- Storytelling format
-- Timeline style presentation
+### 4.2 Impact & Value Section
+**Title:** What I Build & Why It Matters
 
-### 4.3 Skills Section
-- Animated skill cards
-- Progress visuals
+**Design:**
+- Clean, modern, recruiter-focused layout
+- Split layout with animated cards
+- Minimal text, high clarity
+- Dark UI with glowing borders
 
-### 4.4 Projects Section
+**Content Blocks (Animated Cards):**
+1. Problem-Solving Mindset
+   - I design and develop solutions that solve real-world problems with clarity and efficiency.
+
+2. User-First Engineering
+   - Every product is crafted with performance, accessibility, and user experience in mind.
+
+3. Scalable Development
+   - I build systems that scale — from clean UI to robust backend architecture.
+
+**Animations:**
+- Cards fade-in + slide-up on scroll
+- Soft glow on hover
+- Slight 3D tilt interaction
+
+### 4.3 Core Expertise Snapshot
+**Title:** Core Expertise
+
+**Layout:**
+- Horizontal animated cards or grid
+- Icon + title + short description
+
+**Cards:**
+- Full-Stack Web Development
+- Android App Development
+- UI/UX Design Systems
+- Performance Optimization
+- SEO-Friendly Web Architecture
+
+**Animations:**
+- Icons animate on scroll
+- Hover reveals more details
+- Smooth GSAP / Framer Motion transitions
+
+### 4.4 Technical Power & Stack
+**Design:**
+- Futuristic tech-dashboard style
+- Animated progress bars / circular meters
+- Floating tech icons (React, Node, Firebase, Android, Figma, SEO)
+
+**Content Structure:**
+- Frontend Power: React / Next.js / Tailwind
+- Backend Power: Node.js / APIs / Databases
+- Mobile Power: Android (Kotlin / Java)
+- Design Power: UI/UX, Wireframing, Prototyping
+- Optimization Power: SEO, Performance, Lighthouse Score
+
+**Animations:**
+- Skill bars fill on scroll
+- Circular meters rotate smoothly
+- Floating tech icons with slow motion
+- Subtle background grid animation
+- Count-up numbers (e.g., Performance, SEO, UX)
+
+### 4.5 Projects Section
 - 3D cards with hover animations
 - Live preview functionality
 
-### 4.5 Android Apps Showcase
+### 4.6 Android Apps Showcase
 - Display of Android applications developed
 
-### 4.6 UI/UX Design Showcase
+### 4.7 UI/UX Design Showcase
 - Case-study style presentation
 
-### 4.7 SEO & Digital Marketing Learning Section
+### 4.8 SEO & Digital Marketing Learning Section
 - Showcase of current learning progress
 
-### 4.8 Contact Section
+### 4.9 Contact Section
 - Modern contact form
 - Social media links
 
-### 4.9 Footer
+### 4.10 Footer
 - Clean and minimal design
 
 ## 5. Technical Features
@@ -99,5 +158,7 @@ English
 - Production-ready code with modern best practices
 - Premium, smooth, futuristic user experience
 - Professional portfolio-ready for recruiters
-- Silicon Valley developer portfolio quality
-- Impressive at first glance
+- Silicon Valley developer quality
+- Confident, technical, and modern impression
+- Enterprise-level appearance
+- End-user impression: This developer/designer understands real-world engineering and modern product development

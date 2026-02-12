@@ -5,10 +5,9 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
+  { name: 'Expertise', href: '#expertise' },
+  { name: 'Stack', href: '#skills' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Apps', href: '#apps' },
   { name: 'Contact', href: '#contact' },
 ];
 
