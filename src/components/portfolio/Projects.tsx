@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { ExternalLink, Github, Smartphone, Globe } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 

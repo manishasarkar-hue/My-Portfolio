@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Layers, Server, Smartphone, PenTool, TrendingUp, Cpu } from 'lucide-react';
 
 interface SkillBarProps {

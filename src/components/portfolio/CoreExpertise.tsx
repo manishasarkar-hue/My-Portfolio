@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Layout, Smartphone, Database, Cpu, Search } from 'lucide-react';
 
 const CoreExpertise: React.FC = () => {

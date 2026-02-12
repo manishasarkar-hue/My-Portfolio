@@ -1,7 +1,10 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { supabase } from '@/db/supabase';
-import type { User } from '@supabase/supabase-js';
 import type { Profile } from '@/types/types';
+
+// Avoid importing `User` from the Supabase package to prevent possible type resolution
+// issues in some environments. Use a minimal local `User` shape instead.
+type User = { id: string } & Record<string, unknown>;
 
 export async function getProfile(userId: string): Promise<Profile | null> {
   const { data, error } = await supabase
@@ -44,24 +47,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        getProfile(session.user.id).then(setProfile);
+    supabase.auth.getSession().then((res: any) => {
+      const session = res?.data?.session;
+      setUser((session as any)?.user ?? null);
+      if ((session as any)?.user) {
+        getProfile((session as any).user.id).then(setProfile);
       }
       setLoading(false);
     });
     // In this function, do NOT use any await calls. Use `.then()` instead to avoid deadlocks.
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        getProfile(session.user.id).then(setProfile);
+    const { data } = supabase.auth.onAuthStateChange((_event: any, session: any) => {
+      setUser((session as any)?.user ?? null);
+      if ((session as any)?.user) {
+        getProfile((session as any).user.id).then(setProfile);
       } else {
         setProfile(null);
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => (data as any).subscription.unsubscribe();
   }, []);
 
   const signInWithUsername = async (username: string, password: string) => {
