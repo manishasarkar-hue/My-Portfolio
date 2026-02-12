@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env.example
+README.md
+TODO.md
+docs/
+.rules/
+node_modules/
+.vite/
+dist/
+coverage/

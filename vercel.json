@@ -1,0 +1,15 @@
+{
+  "buildCommand": "pnpm run build",
+  "devCommand": "pnpm run dev",
+  "installCommand": "pnpm install",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  },
+  "env": {
+    "VITE_APP_ID": "@vite_app_id"
+  },
+  "envPrefix": "VITE_"
+}
