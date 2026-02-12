@@ -98,11 +98,21 @@ English
 - Hover reveals more details
 - Smooth GSAP / Framer Motion transitions
 
-### 4.4 Technical Power & Stack
+### 4.4 Technical Power & Stack (Full-Stack Magic Section)
 **Design:**
 - Futuristic tech-dashboard style
 - Animated progress bars / circular meters
 - Floating tech icons (React, Node, Firebase, Android, Figma, SEO)
+- **Central Visual Anchor:** Floating 3D tech orb or abstract 3D element positioned in the center or background
+- **Surrounding Elements:** Subtle floating icons representing:
+  - Android Development
+  - UI/UX Design
+  - Frontend
+  - Backend
+- Dark theme with neon glow accents
+- Glassmorphism layered cards
+- Low opacity background visual
+- No stock photos or human images
 
 **Content Structure:**
 - Frontend Power: React / Next.js / Tailwind
@@ -114,9 +124,17 @@ English
 **Animations:**
 - Skill bars fill on scroll
 - Circular meters rotate smoothly
+- **3D Orb:** Slow 3D rotation
+- **Mouse Interaction:** Mouse-based tilt interaction on 3D orb
+- **Parallax Effect:** Parallax on scroll for floating icons
 - Floating tech icons with slow motion
 - Subtle background grid animation
 - Count-up numbers (e.g., Performance, SEO, UX)
+- Smooth GSAP / Framer Motion transitions
+
+**Visual Requirements:**
+- Futuristic, premium, and tech-focused aesthetic
+- Visual elements enhance the section without overpowering the content
 
 ### 4.5 Projects Section
 - 3D cards with hover animations

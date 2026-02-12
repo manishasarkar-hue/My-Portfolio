@@ -1,10 +1,28 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useState, useEffect } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Code, Layout, Smartphone } from 'lucide-react';
+import { ArrowRight, Code, Layout, Smartphone, Database, Cpu } from 'lucide-react';
 
 const Hero: React.FC = () => {
   const titles = ['Full-Stack Developer', 'UI/UX Designer', 'Android App Builder'];
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const { scrollY } = useScroll();
+  const yParallax = useTransform(scrollY, [0, 500], [0, -100]);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const { clientX, clientY } = e;
+      const x = (clientX / window.innerWidth - 0.5) * 40;
+      const y = (clientY / window.innerHeight - 0.5) * 40;
+      setMousePos({ x, y });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  const springX = useSpring(mousePos.x, { stiffness: 100, damping: 30 });
+  const springY = useSpring(mousePos.y, { stiffness: 100, damping: 30 });
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
@@ -19,6 +37,7 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          style={{ y: yParallax }}
         >
           <motion.span
             initial={{ opacity: 0 }}
@@ -74,49 +93,81 @@ const Hero: React.FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.2 }}
           className="relative hidden md:block"
+          style={{ 
+            rotateX: springY, 
+            rotateY: springX,
+            perspective: 1000
+          }}
         >
-          {/* 3D Elements Placeholder / Floating Cards */}
-          <div className="relative w-full aspect-square perspective-1000">
+          <div className="relative w-full aspect-square flex items-center justify-center">
+            {/* Background Tech Orb Visual */}
+            <div className="absolute inset-0 flex items-center justify-center -z-10 opacity-20">
+              <motion.div 
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                className="w-4/5 h-4/5 rounded-full border border-dashed border-primary/40"
+              />
+              <motion.div 
+                animate={{ rotate: -360 }}
+                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                className="absolute w-3/5 h-3/5 rounded-full border border-dotted border-secondary-glow/40"
+              />
+            </div>
+
+            {/* Central Visual Anchor */}
             <motion.div
               animate={{
-                rotateY: [0, 10, -10, 0],
-                rotateX: [0, -10, 10, 0],
                 y: [0, -20, 0],
+                rotateZ: [0, 5, -5, 0]
               }}
               transition={{
-                duration: 10,
+                duration: 6,
                 repeat: Infinity,
-                ease: "linear",
+                ease: "easeInOut",
               }}
-              className="w-full h-full preserve-3d"
+              className="relative z-10 w-64 h-64 flex items-center justify-center"
             >
-              {/* Central Card */}
-              <div className="absolute inset-0 m-auto w-3/4 h-3/4 glass rounded-3xl p-8 flex flex-col justify-end shadow-2xl border-white/20">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary-glow mb-4 flex items-center justify-center">
-                  <Code className="text-white w-8 h-8" />
-                </div>
-                <h3 className="text-2xl font-bold mb-2">Full-Stack Magic</h3>
-                <p className="text-sm text-foreground/60">Creating seamless digital experiences with modern technology.</p>
+              {/* Core Orb */}
+              <div className="absolute w-full h-full bg-gradient-to-br from-primary/40 to-secondary-glow/20 blur-2xl rounded-full animate-pulse" />
+              <div className="relative w-48 h-48 glass rounded-[3rem] flex items-center justify-center border-white/20 shadow-[0_0_50px_rgba(139,92,246,0.3)] backdrop-blur-2xl">
+                <Code className="w-20 h-20 text-white" />
               </div>
+              
+              {/* Orbiting Icons */}
+              {[
+                { Icon: Smartphone, color: 'text-secondary-glow', pos: 'top-0 left-0', label: 'Android' },
+                { Icon: Layout, color: 'text-primary-glow', pos: 'top-0 right-0', label: 'UI/UX' },
+                { Icon: Database, color: 'text-blue-400', pos: 'bottom-0 left-0', label: 'Backend' },
+                { Icon: Cpu, color: 'text-cyan-400', pos: 'bottom-0 right-0', label: 'Frontend' }
+              ].map((item, idx) => (
+                <motion.div
+                  key={idx}
+                  className={`absolute ${item.pos} w-20 h-20 glass rounded-2xl flex flex-col items-center justify-center border-white/10 shadow-xl group`}
+                  animate={{
+                    y: [0, idx % 2 === 0 ? 15 : -15, 0],
+                    x: [0, idx > 1 ? 10 : -10, 0]
+                  }}
+                  transition={{
+                    duration: 4 + idx,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <item.Icon className={`w-8 h-8 ${item.color} mb-1`} />
+                  <span className="text-[10px] font-bold uppercase tracking-widest opacity-60">{item.label}</span>
+                </motion.div>
+              ))}
+            </motion.div>
 
-              {/* Floating Small Cards */}
-              <motion.div
-                animate={{ y: [0, 20, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-0 right-0 w-32 h-32 glass rounded-2xl p-4 flex flex-col items-center justify-center shadow-xl border-white/10"
-              >
-                <Smartphone className="text-secondary-glow w-8 h-8 mb-2" />
-                <span className="text-xs font-bold uppercase tracking-widest text-secondary-glow">Android</span>
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, -25, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute bottom-10 -left-10 w-40 h-40 glass rounded-2xl p-6 flex flex-col items-center justify-center shadow-xl border-white/10"
-              >
-                <Layout className="text-primary-glow w-10 h-10 mb-2" />
-                <span className="text-xs font-bold uppercase tracking-widest text-primary-glow">UI/UX</span>
-              </motion.div>
+            {/* Floating Info Card */}
+            <motion.div
+              style={{ y: useTransform(scrollY, [0, 500], [0, 50]) }}
+              className="absolute -bottom-10 right-10 glass-dark p-6 rounded-3xl border border-white/5 shadow-2xl max-w-[200px]"
+            >
+              <h3 className="text-lg font-bold mb-1">Full-Stack Magic</h3>
+              <p className="text-[10px] text-foreground/40 leading-tight uppercase tracking-widest font-mono">
+                Performance Optimized Engineering
+              </p>
             </motion.div>
           </div>
         </motion.div>
