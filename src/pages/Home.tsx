@@ -5,7 +5,7 @@ import ImpactValue from '@/components/portfolio/ImpactValue';
 import CoreExpertise from '@/components/portfolio/CoreExpertise';
 import TechnicalStack from '@/components/portfolio/TechnicalStack';
 import Projects from '@/components/portfolio/Projects';
-import Contact from '@/components/portfolio/Contact';
+import Connect from '@/components/portfolio/Connect';
 import Footer from '@/components/portfolio/Footer';
 import { motion } from 'motion/react';
 
@@ -39,7 +39,7 @@ const Home: React.FC = () => {
         <CoreExpertise />
         <TechnicalStack />
         <Projects />
-        <Contact />
+        <Connect />
         <Footer />
       </div>
     </div>

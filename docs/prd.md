@@ -19,6 +19,10 @@ English
 - Mission: Building Android apps to help people in everyday life
 - Currently Learning: SEO & Digital Marketing
 - Skills: Full-Stack Development, UI/UX Design, Android Development, Modern Web Tech
+- GitHub: https://github.com/manishasarkar-hue
+- LinkedIn: https://www.linkedin.com/in/manisha-sarkar-8496b6378
+- Email: sarkarmanisha493@gmail.com
+- Profile Image: image.png
 
 ## 3. Design Requirements
 
@@ -149,9 +153,61 @@ English
 ### 4.8 SEO & Digital Marketing Learning Section
 - Showcase of current learning progress
 
-### 4.9 Contact Section
-- Modern contact form
-- Social media links
+### 4.9 Profile & Contact Section
+**Section Title:** Connect With Me
+
+**Layout:**
+- Left side: Profile image in a glass card
+- Right side: Name, role, short professional line + action buttons
+- Dark theme with purple/blue accent colors
+- Stack layout on mobile
+
+**Profile Image:**
+- Use image.png as professional profile photo
+- Square or soft-rounded corners
+- Subtle glassmorphism border with neon glow
+- Clean, professional look (no heavy filters)
+- Image optimized for fast loading
+
+**Content:**
+- Name in bold typography: Manisha Sarkar
+- Subtitle: Full-Stack Developer | UI/UX Designer | Android App Builder
+- One-liner: Open to collaborations, internships, and impactful tech projects.
+
+**Action Buttons:**
+1. GitHub Button
+   - Label: GitHub
+   - Icon included
+   - Link: https://github.com/manishasarkar-hue
+   - Opens in new tab
+
+2. LinkedIn Button
+   - Label: LinkedIn
+   - Icon included
+   - Link: https://www.linkedin.com/in/manisha-sarkar-8496b6378
+   - Opens in new tab
+
+3. Email Button
+   - Label: Email Me
+   - Link: mailto:sarkarmanisha493@gmail.com
+
+**Button Style:**
+- Glassmorphism buttons
+- Neon hover glow
+- Slight lift animation on hover
+- Easily clickable on all devices
+
+**Animations:**
+- Section fades in on scroll
+- Profile image scales smoothly
+- Buttons appear with stagger animation
+- Hover ripple / magnetic button effect (optional)
+
+**Design Goal:**
+- Highly professional
+- Recruiter-friendly
+- One-click access to GitHub, LinkedIn, and Email
+- Clean, confident developer presence
 
 ### 4.10 Footer
 - Clean and minimal design
